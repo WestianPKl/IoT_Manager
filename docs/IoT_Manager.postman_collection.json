@@ -1,0 +1,2635 @@
+{
+  "info": {
+    "_postman_id": "20ba47f2-20e6-415a-bc50-5926880ba313",
+    "name": "IoT_Manager",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "39968598"
+  },
+  "item": [
+    {
+      "name": "User",
+      "item": [
+        {
+          "name": "Get Users",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}api/user/users",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "user",
+                "users"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get User",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}api/user/user/1",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "user",
+                "user",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create User",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"username\": \"Piotr\",\r\n    \"password\": \"abc\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}api/user/user",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "user",
+                "user"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Reset Password Token",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"email\": \"piotr.klys92@gmail.com\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}api/user/reset-password-request",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "user",
+                "reset-password-request"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Reset Password",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"password\": \"def\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}api/user/reset-password/1",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "user",
+                "reset-password",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update User",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"username\": \"df\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}api/user/user/1",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "user",
+                "user",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Profile",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"username\": \"df\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}api/user/profile",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "user",
+                "profile"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete User",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}api/user/user/1",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "user",
+                "user",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Data",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}api/user/data",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "user",
+                "data"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Login User",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const responseJson = pm.response.json();\r",
+                  "const token = responseJson.data.token;\r",
+                  "pm.environment.set(\"zadToken\", token);"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"username\": \"Piotr\",\r\n    \"password\": \"abc\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}api/user/login",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "user",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Logout User",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const responseJson = pm.response.json();\r",
+                  "const token = responseJson.data.token;\r",
+                  "pm.environment.set(\"zadToken\", token);"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}api/user/logout",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "user",
+                "logout"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Admin",
+      "item": [
+        {
+          "name": "Get Permission Functionalities",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}api/admin/functionalities",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "admin",
+                "functionalities"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Permission Functionality",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}api/admin/functionality/1",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "admin",
+                "functionality",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Permission Functionality",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"adb\",\r\n    \"description\": \"ABC\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}api/admin/functionality",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "admin",
+                "functionality"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Permission Functionality",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"def\",\r\n    \"description\": \"fg\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}api/admin/functionality/5",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "admin",
+                "functionality",
+                "5"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Permission Functionality",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}api/admin/functionality/5",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "admin",
+                "functionality",
+                "5"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Permission Access Levels",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}api/admin/access-levels",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "admin",
+                "access-levels"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Permission Access Level",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}api/admin/access-level/1",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "admin",
+                "access-level",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Permission Access Level",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"accessLevel\": 5,\r\n    \"name\": \"SUPER\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}api/admin/access-level",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "admin",
+                "access-level"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Permission Access Level",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"SUPERA\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}api/admin/access-level/5",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "admin",
+                "access-level",
+                "5"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Permission Access Level",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}api/admin/access-level/5",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "admin",
+                "access-level",
+                "5"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Permissions",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}api/admin/permissions",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "admin",
+                "permissions"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Permission",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}api/admin/permission/1",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "admin",
+                "permission",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Permission",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"users\",\r\n    \"accessLevel\": 1\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}api/admin/permission",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "admin",
+                "permission"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Permission",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"users\",\r\n    \"accessLevel\": 1\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}api/admin/permission/1",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "admin",
+                "permission",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Permission",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}api/admin/permission/1",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "admin",
+                "permission",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create User Permission",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"userId\": 1,\r\n    \"permissionId\": 2\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}api/admin/user-permission",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "admin",
+                "user-permission"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete User Permission",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"permissionId\": 2\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}api/admin/user-permission/1",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "admin",
+                "user-permission",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Data",
+      "item": [
+        {
+          "name": "Get Data Parameters",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}api/data/parameters",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "data",
+                "parameters"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Data Parameter",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}api/data/parameter/1",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "data",
+                "parameter",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Data Parameter",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"key\": \"humidity\",\r\n    \"name\": \"Humidity\",\r\n    \"description\": \"Humidity measurement\",\r\n    \"unit\": \"%rH\",\r\n    \"dataType\": \"number\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}api/data/parameter",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "data",
+                "parameter"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Data Parameter",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"key\": \"temperature1\",\r\n    \"name\": \"Temperature1\",\r\n    \"description\": \"Temperature measurement1\",\r\n    \"unit\": \"C1\",\r\n    \"dataType\": \"text\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}api/data/parameter/1",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "data",
+                "parameter",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Data Parameter",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}api/data/parameter/1",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "data",
+                "parameter",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Data Logs",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}api/data/logs",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "data",
+                "logs"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Data ID Logs",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}api/data/device/2/logs",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "data",
+                "device",
+                "2",
+                "logs"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Data ID Logs View",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}api/data/device/2/logs-view",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "data",
+                "device",
+                "2",
+                "logs-view"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Data Logs Excel",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}api/data/device/2/excel",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "data",
+                "device",
+                "2",
+                "excel"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Data Logs Pdf",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}api/data/device/2/pdf-report",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "data",
+                "device",
+                "2",
+                "pdf-report"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Data Log",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}api/data/log/1",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "data",
+                "log",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Data Log",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"parameterId\": 2,\r\n    \"value\": \"23.55\",\r\n    \"recordedAt\": \"2026-05-08 21:22:50\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}api/data/device/2/log",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "data",
+                "device",
+                "2",
+                "log"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Data Log",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"deviceId\": 2,\r\n    \"parameterId\": 2,\r\n    \"value\": \"24.55\",\r\n    \"recordedAt\": \"2026-05-08 21:22:50\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}api/data/data-log/1",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "data",
+                "data-log",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Data Log",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}api/data/data-log/1",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "data",
+                "data-log",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Data Last Values",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}api/data/last-values",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "data",
+                "last-values"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Data ID Last Values",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}api/data/device/2/last-values",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "data",
+                "device",
+                "2",
+                "last-values"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Data Last Value",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}api/data/last-value/1",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "data",
+                "last-value",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Data Last Value",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"parameterId\": 2,\r\n    \"dataLogId\": 2,\r\n    \"value\": \"23.55\",\r\n    \"recordedAt\": \"2026-05-08 21:22:50\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}api/data/device/2/last-value",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "data",
+                "device",
+                "2",
+                "last-value"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Data Last Value",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"deviceId\": 2,\r\n    \"parameterId\": 2,\r\n    \"dataLogId\": 2,\r\n    \"value\": \"24.55\",\r\n    \"recordedAt\": \"2026-05-08 21:22:50\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}api/data/last-value/1",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "data",
+                "last-value",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Data Last Value",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}api/data/last-value/1",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "data",
+                "last-value",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Device",
+      "item": [
+        {
+          "name": "Get Devices",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}api/device/devices",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "device",
+                "devices"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Device",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}api/device/device/1",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "device",
+                "device",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Device",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"ESP12\",\r\n    \"description\": \"ESP12 logger\",\r\n    \"serialNumber\": \"ABC-123\",\r\n    \"isActive\": 1\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}api/device/device",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "device",
+                "device"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Device",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"ESP123\",\r\n    \"description\": \"ESP123 logger\",\r\n    \"serialNumber\": \"ABC-1234\",\r\n    \"isActive\": 0\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}api/device/device/1",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "device",
+                "device",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Device",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}api/device/device/1",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "device",
+                "device",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Device Cameras",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}api/device/2/cameras",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "device",
+                "2",
+                "cameras"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Device Camera",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}api/device/camera/1",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "device",
+                "camera",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Device Camera",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"deviceId\": 1,\r\n    \"enabled\": true,\r\n    \"streamType\": \"mjpeg\",\r\n    \"streamUrl\": \"\",\r\n    \"snapshotUrl\": \"\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}api/device/camera",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "device",
+                "camera"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Device Camera",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"deviceId\": 1,\r\n    \"enabled\": true,\r\n    \"streamType\": \"mjpeg\",\r\n    \"streamUrl\": \"\",\r\n    \"snapshotUrl\": \"\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}api/device/camera/1",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "device",
+                "camera",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Device Camera",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}api/device/camera/1",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "device",
+                "camera",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Device Radars",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}api/device/2/radars",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "device",
+                "2",
+                "radars"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Device Radar",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}api/device/radar/1",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "device",
+                "radar",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Device Radar",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"deviceId\": 1,\r\n    \"enabled\": true,\r\n    \"radarType\": \"custom\",\r\n    \"maxDistance\": 13.5,\r\n    \"angleRange\": 12.4,\r\n    \"positionX\": 4.3,\r\n    \"positionY\": 2.2,\r\n    \"rotationDeg\": 1.1\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}api/device/radar",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "device",
+                "radar"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Device Radar",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"deviceId\": 1,\r\n    \"enabled\": true,\r\n    \"radarType\": \"custom\",\r\n    \"maxDistance\": 13.5,\r\n    \"angleRange\": 12.4,\r\n    \"positionX\": 4.3,\r\n    \"positionY\": 2.2,\r\n    \"rotationDeg\": 1.1\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}api/device/radar/1",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "device",
+                "radar",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Device Radar",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}api/device/radar/1",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "device",
+                "radar",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Device Radar Targets",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}api/device/2/radar-targets",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "device",
+                "2",
+                "radar-targets"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Device Radar Target",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}api/device/radar-target/1",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "device",
+                "radar-target",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Device Radar Target",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"deviceRadarId\": 1,\r\n    \"x\": 1,\r\n    \"y\": 2,\r\n    \"speed\": 1,\r\n    \"distance\": 1,\r\n    \"resolution\": 2\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}api/device/radar-target",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "device",
+                "radar-target"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Device Radar Target",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"deviceRadarId\": 1,\r\n    \"x\": 1,\r\n    \"y\": 2,\r\n    \"speed\": 1,\r\n    \"distance\": 1,\r\n    \"resolution\": 2\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}api/device/radar-taget/1",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "device",
+                "radar-taget",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Device Radar Target",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}api/device/radar-target/1",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "device",
+                "radar-target",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Device Radar Targets",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}api/device/radar-targets/1",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "device",
+                "radar-targets",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Device Groups",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}api/device/device-groups",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "device",
+                "device-groups"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Device Group",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}api/device/device-group/1",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "device",
+                "device-group",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Device Group",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"ABC\",\r\n    \"description\": \"def\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}api/device/device-group",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "device",
+                "device-group"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Device Group",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"ABC\",\r\n    \"description\": \"def\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}api/device/device-group/1",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "device",
+                "device-group",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Device Group",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}api/device/device-group/1",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "device",
+                "device-group",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Reset Device API Key",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}api/device/device-api-key/2",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "device",
+                "device-api-key",
+                "2"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Device Alerts",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}api/device/alerts",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "device",
+                "alerts"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Device ID Alerts",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}api/device/1/alerts",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "device",
+                "1",
+                "alerts"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Device ID Alerts View",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}api/device/1/alerts-view",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "device",
+                "1",
+                "alerts-view"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Device Alert",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}api/device/alert/1",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "device",
+                "alert",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Device ID Alert",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}api/device/1/alert",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "device",
+                "1",
+                "alert"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Device Alert",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"deviceId\": 1,\r\n    \"deviceAlertRuleId\": 1,\r\n    \"dataLogId\": 1,\r\n    \"isReaded\": 0\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}api/device/alert",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "device",
+                "alert"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Device Alert",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"deviceId\": 1,\r\n    \"deviceAlertRuleId\": 1,\r\n    \"dataLogId\": 1,\r\n    \"isReaded\": 0\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}api/device/alert/1",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "device",
+                "alert",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Device Alert",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}api/device/alert/1",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "device",
+                "alert",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Device Events",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}api/device/events",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "device",
+                "events"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Device ID Events",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}api/device/1/events",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "device",
+                "1",
+                "events"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Device Alert",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}api/device/event/1",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "device",
+                "event",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Device ID Event",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}api/device/1/event",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "device",
+                "1",
+                "event"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Device Event",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"deviceId\": 1,\r\n    \"type\": \"Test\",\r\n    \"severity\": \"info\",\r\n    \"message\": \"Hello\",\r\n    \"metadata\": {\"userId\": 1}\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}api/device/event",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "device",
+                "event"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Device Event",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"type\": \"Test\",\r\n    \"severity\": \"info\",\r\n    \"message\": \"Hello\",\r\n    \"metadata\": {\"userId\": 1}\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}api/device/event/1",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "device",
+                "event",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Device Event",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}api/device/event/1",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "device",
+                "event",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Device Alert Rules",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}api/device/alert-rules",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "device",
+                "alert-rules"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Device ID Alert Rules",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}api/device/2/alert-rules",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "device",
+                "2",
+                "alert-rules"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Device Alert Rule",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}api/device/alert-rule/1",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "device",
+                "alert-rule",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Device Alert Rule",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"deviceId\": 2,\r\n    \"parameterId\": 2,\r\n    \"operator\": \">\",\r\n    \"value\": \"20\",\r\n    \"enabled\": 1\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}api/device/alert-rule",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "device",
+                "alert-rule"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Device Alert Rule",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"deviceId\": 2,\r\n    \"parameterId\": 3,\r\n    \"operator\": \"==\",\r\n    \"value\": \"10\",\r\n    \"enabled\": 0\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}api/device/alert-rule/1",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "device",
+                "alert-rule",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Device Alert Rule",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}api/device/alert-rule/1",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "device",
+                "alert-rule",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Device Status Logs",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}api/device/status-logs",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "device",
+                "status-logs"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Device ID Status Logs",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}api/device/2/status-logs",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "device",
+                "2",
+                "status-logs"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Device Status Log",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}api/device/status-log/2",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "device",
+                "status-log",
+                "2"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Device ID Status Log",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}api/device/2/status-log",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "device",
+                "2",
+                "status-log"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Device Status Log",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"ipAddress\": \"abc\",\r\n    \"swVersion\": \"1\",\r\n    \"hwVersion\": \"2\",\r\n    \"uptime\": 111,\r\n    \"rssi\": -10,\r\n    \"seenAt\": \"2026-05-08 19:47:50\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}api/device/2/status-log",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "device",
+                "2",
+                "status-log"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Device Status Log",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"deviceId\": 2,\r\n    \"ipAddress\": \"def\",\r\n    \"swVersion\": \"2\",\r\n    \"hwVersion\": \"3\",\r\n    \"uptime\": 112,\r\n    \"rssi\": -12,\r\n    \"seenAt\": \"2026-05-08 22:47:50\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}api/device/status-log/1",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "device",
+                "status-log",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Device Status Log",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}api/device/status-log/1",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "device",
+                "status-log",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Device Subscriptions",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}api/device/subscriptions",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "device",
+                "subscriptions"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Device Subscription",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}api/device/subscription/1",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "device",
+                "subscription",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Device Subscription",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}api/device/subscription/1",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "device",
+                "subscription",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "MQTT",
+      "item": [
+        {
+          "name": "MQTT Command",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "// 1. PING\r\n// {\r\n//   \"cmd\": \"PING\",\r\n//   \"params\": {}\r\n// }\r\n\r\n// // 2. RESET\r\n// {\r\n//   \"cmd\": \"RESET\",\r\n//   \"params\": {}\r\n// }\r\n\r\n// // 3. SYNC_TIME\r\n// {\r\n//   \"cmd\": \"SYNC_TIME\",\r\n//   \"params\": {}\r\n// }\r\n\r\n// // 4. READ_RTC\r\n// {\r\n//   \"cmd\": \"READ_RTC\",\r\n//   \"params\": {}\r\n// }\r\n\r\n// // 5. READ_INPUTS\r\n// {\r\n//   \"cmd\": \"READ_INPUTS\",\r\n//   \"params\": {}\r\n// }\r\n\r\n// // 6. SET_OUTPUT\r\n// {\r\n//   \"cmd\": \"SET_OUTPUT\",\r\n//   \"params\": {\r\n//     \"channel\": \"LED1\",\r\n//     \"value\": 1\r\n//   }\r\n// }\r\n\r\n// // 7. SET_PWM\r\n// {\r\n//   \"cmd\": \"SET_PWM\",\r\n//   \"params\": {\r\n//     \"channel\": \"TIM1_CH1\",\r\n//     \"duty_cycle\": 128\r\n//   }\r\n// }\r\n\r\n// // 8. RGB\r\n// {\r\n//   \"cmd\": \"RGB\",\r\n//   \"params\": {\r\n//     \"r\": 0,\r\n//     \"g\": 0,\r\n//     \"b\": 0,\r\n//     \"brightness\": 0\r\n//   }\r\n// }\r\n\r\n// // 9. BUZZER\r\n// {\r\n//   \"cmd\": \"BUZZER\",\r\n//   \"params\": {\r\n//     \"freq\": 0,\r\n//     \"volume\": 0\r\n//   }\r\n// }\r\n\r\n// // 10. READ_INA\r\n// {\r\n//   \"cmd\": \"READ_INA\",\r\n//   \"params\": {}\r\n// }\r\n\r\n// // 11. READ_SHT40\r\n// {\r\n//   \"cmd\": \"READ_SHT40\",\r\n//   \"params\": {}\r\n// }\r\n\r\n// // 12. READ_BME280\r\n// {\r\n//   \"cmd\": \"READ_BME280\",\r\n//   \"params\": {}\r\n// }\r\n\r\n// // 13. LCD_CLEAR\r\n// {\r\n//   \"cmd\": \"LCD_CLEAR\",\r\n//   \"params\": {}\r\n// }\r\n\r\n// // 14. LCD_BACKLIGHT\r\n// {\r\n//   \"cmd\": \"LCD_BACKLIGHT\",\r\n//   \"params\": {\r\n//     \"state\": 1\r\n//   }\r\n// }\r\n\r\n// // 15. WRITE_FRAM\r\n// {\r\n//   \"cmd\": \"WRITE_FRAM\",\r\n//   \"params\": {\r\n//     \"address\": 512,\r\n//     \"data\": [1, 2, 3, 4]\r\n//   }\r\n// }\r\n\r\n// // 16. READ_FRAM\r\n// {\r\n//   \"cmd\": \"READ_FRAM\",\r\n//   \"params\": {\r\n//     \"address\": 512,\r\n//     \"length\": 4\r\n//   }\r\n// }\r\n\r\n// // 17. READ_FLAGS\r\n// {\r\n//   \"cmd\": \"READ_FLAGS\",\r\n//   \"params\": {}\r\n// }\r\n\r\n// // 18. WRITE_FLAGS\r\n// {\r\n//   \"cmd\": \"WRITE_FLAGS\",\r\n//   \"params\": {\r\n//     \"flags\": \"0x3D\",\r\n//     \"wifi_enabled\": 1\r\n//   }\r\n// }\r\n\r\n// // 19. READ_CONFIG\r\n// {\r\n//   \"cmd\": \"READ_CONFIG\",\r\n//   \"params\": {}\r\n// }\r\n\r\n// // 20. WRITE_IDS\r\n// {\r\n//   \"cmd\": \"WRITE_IDS\",\r\n//   \"params\": {\r\n//     \"logger_id\": \"376\",\r\n//     \"sensor_id\": \"377\"\r\n//   }\r\n// }\r\n\r\n// // 21. WRITE_WIFI\r\n// {\r\n//   \"cmd\": \"WRITE_WIFI\",\r\n//   \"params\": {\r\n//     \"wifi_ssid\": \"TP-Link_0A7B\",\r\n//     \"wifi_password\": \"12345678\"\r\n//   }\r\n// }\r\n\r\n// // 22. WRITE_SERVERS\r\n// {\r\n//   \"cmd\": \"WRITE_SERVERS\",\r\n//   \"params\": {\r\n//     \"mqtt_server\": \"192.168.18.6\",\r\n//     \"ntp_server\": \"192.168.18.158\"\r\n//   }\r\n// }\r\n\r\n// // 23. WRITE_MQTT_CREDENTIALS\r\n// {\r\n//   \"cmd\": \"WRITE_MQTT_CREDENTIALS\",\r\n//   \"params\": {\r\n//     \"mqtt_user\": \"user\",\r\n//     \"mqtt_password\": \"pass\"\r\n//   }\r\n// }\r\n\r\n// // 24. WRITE_FLASH\r\n// {\r\n//   \"cmd\": \"WRITE_FLASH\",\r\n//   \"params\": {\r\n//     \"address\": 4096,\r\n//     \"data\": [10, 20, 30, 40]\r\n//   }\r\n// }\r\n\r\n// // 25. READ_FLASH\r\n// {\r\n//   \"cmd\": \"READ_FLASH\",\r\n//   \"params\": {\r\n//     \"address\": 4096,\r\n//     \"length\": 4\r\n//   }\r\n// }\r\n\r\n// // 26. READ_LOG\r\n// {\r\n//   \"cmd\": \"READ_LOG\",\r\n//   \"params\": {\r\n//     \"index\": 0,\r\n//     \"newest_first\": 1\r\n//   }\r\n// }\r\n\r\n// // 27. WRITE_LOG\r\n// {\r\n//   \"cmd\": \"WRITE_LOG\",\r\n//   \"params\": {\r\n//     \"timestamp\": 1710000000,\r\n//     \"temperature_x100\": 2534,\r\n//     \"humidity_x100\": 4567,\r\n//     \"pressure_pa\": 101325\r\n//   }\r\n// }\r\n\r\n// // 28. READ_LOG_COUNT\r\n// {\r\n//   \"cmd\": \"READ_LOG_COUNT\",\r\n//   \"params\": {}\r\n// }\r\n\r\n// // 29. CLEAR_LOG\r\n// {\r\n//   \"cmd\": \"CLEAR_LOG\",\r\n//   \"params\": {}\r\n// }\r\n\r\n// // 30. SERVICE_MODE_ENABLE\r\n// {\r\n//   \"cmd\": \"SERVICE_MODE_ENABLE\",\r\n//   \"params\": {\r\n//     \"password\": \"11DD6D42E2\"\r\n//   }\r\n// }\r\n\r\n// // 31. SERVICE_MODE_DISABLE\r\n// {\r\n//   \"cmd\": \"SERVICE_MODE_DISABLE\",\r\n//   \"params\": {}\r\n// }",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}api/mqtt/2/cmd",
+              "host": [
+                "{{base_url}}api"
+              ],
+              "path": [
+                "mqtt",
+                "2",
+                "cmd"
+              ]
+            },
+            "description": "Get all error logs (filter data by json body)."
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "zadToken",
+      "value": ""
+    }
+  ]
+}

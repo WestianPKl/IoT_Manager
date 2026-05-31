@@ -1,0 +1,13 @@
+services:
+  nodered:
+    image: nodered/node-red:latest
+    container_name: iot-nodered
+    ports:
+      - '${NODERED_PORT}:${NODERED_PORT}'
+    volumes:
+      - ./nodered-data:/data
+    environment:
+      - TZ=Europe/Warsaw
+    env_file:
+      - ./nodered-data/.env
+    restart: unless-stopped
